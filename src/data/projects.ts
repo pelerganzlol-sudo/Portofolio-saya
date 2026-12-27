@@ -11,9 +11,10 @@ export const rawProjects: RawProject[] = [
     },
     category: "Web App",
     description: {
-      en: "A Mandarin learning platform for Indonesian students built on the HSK 3.0 (2025) curriculum across levels 1–9, with 10,981 vocabulary entries, 550 structured lessons and industry tracks. Learning is gated behind login and combines SRS flashcards, hanzi stroke-order tracing with hanzi-writer, listening and speaking tests using Web Speech TTS, XP/streak gamification, leaderboards, and a Midtrans-powered subscription flow. Neo-brutalist UI with smooth motion, dark and light themes, and offline-ready PWA support.",
-      id: "Platform belajar bahasa Mandarin untuk pelajar Indonesia dengan kurikulum HSK 3.0 (2025) level 1–9: 10.981 kosakata, 550 pelajaran terstruktur, dan Industry Tracks. Materi hanya bisa diakses setelah login dan menggabungkan flashcard SRS, latihan urutan goresan hanzi dengan hanzi-writer, test Listening & Speaking berbasis TTS Web Speech, gamifikasi XP/streak, leaderboard, serta langganan via Midtrans. Tampilan neo-brutalist dengan animasi halus, mode gelap & terang, dan dukungan PWA.",
+      en: "A Mandarin learning platform for Indonesian students built on the HSK 3.0 (2025) curriculum across levels 1–9, with 10,981 vocabulary entries, 550 structured lessons and industry tracks. Learning is gated behind login and combines SRS flashcards, hanzi stroke-order tracing with hanzi-writer, listening and speaking tests using Web Speech TTS, XP/streak gamification, leaderboards, and a Midtrans-powered subscription flow. Neo-brutalist UI with smooth motion, dark and light themes, and offline-ready PWA support. Socials: Instagram @xuemandarin.idn & TikTok @xuemandarin.id.",
+      id: "Platform belajar bahasa Mandarin untuk pelajar Indonesia dengan kurikulum HSK 3.0 (2025) level 1–9: 10.981 kosakata, 550 pelajaran terstruktur, dan Industry Tracks. Materi hanya bisa diakses setelah login dan menggabungkan flashcard SRS, latihan urutan goresan hanzi dengan hanzi-writer, test Listening & Speaking berbasis TTS Web Speech, gamifikasi XP/streak, leaderboard, serta langganan via Midtrans. Tampilan neo-brutalist dengan animasi halus, mode gelap & terang, dan dukungan PWA. Media sosial: Instagram @xuemandarin.idn & TikTok @xuemandarin.id.",
     },
+    urlDirect: "https://xuemandarin.pages.dev/",
     srcImage: "/img/projects/xue-mandarin.webp",
     images: [
       "/img/projects/xue-mandarin.webp",

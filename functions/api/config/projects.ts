@@ -4,7 +4,7 @@
  */
 export const PROJECT_COUNT = 41;
 
-export const PROJECT_SUMMARY = `- XueMandarin: HSK 1–9 Mandarin Learning Platform (Web App): A Mandarin learning platform for Indonesian students built on the HSK 3.0 (2025) curriculum across levels 1–9, with 10,981 vocabulary entries, 550 structured lessons and industry tracks.
+export const PROJECT_SUMMARY = `- XueMandarin: HSK 1–9 Mandarin Learning Platform (Web App): A Mandarin learning platform for Indonesian students built on the HSK 3.0 (2025) curriculum across levels 1–9, with 10,981 vocabulary entries, 550 structured lessons and industry tracks (live: https://xuemandarin.pages.dev/, IG: @xuemandarin.idn, TikTok: @xuemandarin.id).
 - Ngalam Fix Pro: Smartphone Repair Platform & Real-Time Tracking (Web App): A comprehensive smartphone repair platform and customer service management portal built for Ngalam Fix Pro (Malang).
 - Stockcry: Indonesian Stock & Crypto Media with Automated Instagram Publishing (Landing Page): A modern digital media platform and interactive landing portal for Stockcry, delivering concise Indonesian capital market insights (IHSG, emiten, dividends, IPOs) and crypto intelligence in high-impact, digestible daily briefs with fully automated Instagram publishing.
 - WorthIt.id: Living Cost & Salary Calculator Indonesia (Web App): A deterministic living cost simulator, reverse salary calculator, and inter-city job offer analyzer (phantom raise detector) across 30 Indonesian cities based on official BPS & UMK 2025 data.
