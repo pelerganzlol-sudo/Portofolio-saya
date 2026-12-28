@@ -216,23 +216,54 @@ export function Hero({ started }: { started: boolean }) {
     setPlay.current = requestPlay;
     if (startedRef.current) requestPlay();
 
-    // ---- 5. Cursor effect on the big letters ----
+    // ---- 5. Cursor effect on the big letters (cached bounds + quickTo) ----
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const charCtrls = fine
+      ? titleChars.map((c) => ({
+          el: c,
+          cx: 0,
+          cy: 0,
+          y: gsap.quickTo(c, 'y', { duration: 0.4, ease: 'power3.out' }),
+          skewX: gsap.quickTo(c, 'skewX', { duration: 0.4, ease: 'power3.out' }),
+          scale: gsap.quickTo(c, 'scale', { duration: 0.4, ease: 'power3.out' }),
+        }))
+      : [];
+    let rectsDirty = true;
+    const refreshCharRects = () => {
+      for (const item of charCtrls) {
+        const b = item.el.getBoundingClientRect();
+        item.cx = b.left + b.width / 2;
+        item.cy = b.top + b.height / 2;
+      }
+      rectsDirty = false;
+    };
+    const markDirty = () => {
+      rectsDirty = true;
+    };
     const onMove = (e: PointerEvent) => {
       if (!isReady()) return;
+      if (rectsDirty) refreshCharRects();
       const R = 150;
-      for (const c of titleChars) {
-        const b = c.getBoundingClientRect();
-        const dx = e.clientX - (b.left + b.width / 2);
-        const dy = e.clientY - (b.top + b.height / 2);
+      for (const item of charCtrls) {
+        const dx = e.clientX - item.cx;
+        const dy = e.clientY - item.cy;
         const f = Math.max(0, 1 - Math.hypot(dx, dy) / R);
-        gsap.to(c, { y: -f * 14, skewX: f * -10 * Math.sign(dx || 1), scale: 1 + f * 0.12, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
+        item.y(-f * 14);
+        item.skewX(f * -10 * Math.sign(dx || 1));
+        item.scale(1 + f * 0.12);
       }
     };
-    const onLeave = () =>
-      gsap.to(titleChars, { y: 0, skewX: 0, scale: 1, duration: 0.7, ease: 'elastic.out(1,.6)', overwrite: 'auto' });
-    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const onLeave = () => {
+      for (const item of charCtrls) {
+        item.y(0);
+        item.skewX(0);
+        item.scale(1);
+      }
+    };
     if (fine) {
       window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('resize', markDirty, { passive: true });
+      window.addEventListener('scroll', markDirty, { passive: true });
       hero.addEventListener('pointerleave', onLeave);
     }
 
@@ -260,6 +291,8 @@ export function Hero({ started }: { started: boolean }) {
       parallax.forEach((t) => t.kill());
       if (fine) {
         window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('resize', markDirty);
+        window.removeEventListener('scroll', markDirty);
         hero.removeEventListener('pointerleave', onLeave);
       }
       revealAll(hero);

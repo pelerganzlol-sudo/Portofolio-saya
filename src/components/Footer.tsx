@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { S, waLink } from '../data/site';
 import { useLocalClock } from '../hooks/useReveal';
 import { useLanguage } from '../lib/catalog';
+import { scrollToTop } from '../hooks/useSmoothScroll';
 import { Brand } from './Logo';
 
 export function Footer() {
@@ -73,7 +74,7 @@ export function Footer() {
           href="#main"
           onClick={(e) => {
             e.preventDefault();
-            scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTop(false);
           }}
         >
           {t('Back to top ↑', 'Kembali ke atas ↑', '返回顶部 ↑')}

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -23,13 +22,8 @@ function Content() {
   const location = useLocation();
   const skipLoader = Boolean((location.state as { skipLoader?: boolean } | null)?.skipLoader);
 
+  // Handles global Lenis smooth scroll + immediate reset on route change
   useSmoothScroll();
-
-  // Scroll restoration on route change. (Listening to `location` directly is
-  // intentional: a hash-only change also needs the scroll reset.)
-  useEffect(() => {
-    if (!location.hash) window.scrollTo({ top: 0 });
-  }, [location]);
 
   return (
     <PageShell onlyHistory={skipLoader}>

@@ -1824,7 +1824,7 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
   /* Projects horizontal pin track */
   .hm-page #projects{max-width:none;min-height:100vh;overflow:hidden;padding-block:5.5rem 2rem}
   .hm-page #projects>.sec-head .sec-title{font-size:clamp(2.4rem,4.5vw,4.2rem);max-width:none;margin-bottom:1.5rem}
-  .hm-page #projects .pg{display:flex;width:max-content;gap:1.5rem;align-items:stretch}
+  .hm-page #projects .pg{display:flex;width:max-content;gap:1.5rem;align-items:stretch;will-change:transform}
   .hm-page #projects .pg>*,.hm-page #projects .pg>:nth-child(even){margin:0;width:min(27rem,36vw);flex:none;flex-direction:column}
   .hm-page #projects .pg .pc-img{flex:none;width:100%;height:24vh;min-height:0;aspect-ratio:auto}
   .hm-page #projects .pg .pc-img img{width:100%;height:100%;object-fit:cover}
@@ -1836,7 +1836,7 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
   .hm-page #services .prt-wrap{overflow:visible;border:0;background:none}
   .hm-page #services .prt,.hm-page #services .prt tbody{display:block}
   .hm-page #services .prt thead{display:none}
-  .hm-page #services .prt tbody tr{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;min-height:11rem;position:sticky;top:calc(6rem + var(--i,0) * 1.1rem);margin-bottom:4vh;border:1px solid var(--line);border-radius:1.4rem;background:var(--next-bg);box-shadow:0 -14px 30px rgba(0,0,0,.25)}
+  .hm-page #services .prt tbody tr{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;min-height:11rem;position:sticky;top:calc(6rem + var(--i,0) * 1.1rem);margin-bottom:4vh;border:1px solid var(--line);border-radius:1.4rem;background:var(--next-bg);box-shadow:0 -8px 20px rgba(0,0,0,.18)}
   .hm-page #services .prt tbody tr:nth-child(even){background:var(--text);color:var(--next-bg)}
   .hm-page #services .prt tbody tr:nth-child(even) :is(.prt-name,.prt-meta,.prt-fit,.sv-cta){color:var(--next-bg)}
   .hm-page #services .prt tbody th,.hm-page #services .prt tbody td{width:auto}
@@ -1884,3 +1884,6 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
 }
 @keyframes cs-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.hm-page .cs-stage>.cert{animation:none}}
+
+/* Keep footer "Back to top" link clear of bottom-right AI assistant FAB */
+footer .copy{padding-right:4.5rem}

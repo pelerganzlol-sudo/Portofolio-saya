@@ -71,9 +71,7 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>, key: string) 
       );
     });
 
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 600);
     return () => {
-      window.clearTimeout(id);
       mm.revert();
     };
   }, [root, key]);

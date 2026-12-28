@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { useNavigate, useOutlet } from 'react-router-dom';
 import { BRAND_NAME } from '../config/Identity';
 import { isReducedMotion, wait } from '../lib/utils';
+import { scrollToTop } from '../hooks/useSmoothScroll';
 
 /* =====================================================================
    Initial loader + page transition (column curtain).
@@ -302,6 +303,9 @@ export function PageShell({ children, onlyHistory = false }: { children: React.R
 
     await cover;
     await wait(260);
+    if (!to.includes('#')) {
+      scrollToTop(true);
+    }
     setPhase('arriving');
     navigate(to, { state: { skipLoader: true } });
     // `switching` stays on until the arrival effect finishes, so there is no

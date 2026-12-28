@@ -139,9 +139,23 @@ export function DotPortrait({ id, className, started = true }: { id?: string; cl
       return { base };
     }
 
+    let cachedColor = '#fff';
+    let cachedDotScale = 1;
+    let cachedDotFill = 0.45;
+    let cachedRect: DOMRect | null = null;
+
+    function syncThemeVars() {
+      const pal = readPalette();
+      cachedColor = pal.base;
+      const cs = getComputedStyle(root!);
+      cachedDotScale = Number(cs.getPropertyValue('--dot-scale')) || 1;
+      cachedDotFill = Number(cs.getPropertyValue('--dot-fill')) || 0.45;
+    }
+
     function layout() {
       const r = root!.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cachedRect = r;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = Math.max(1, r.width);
       H = Math.max(1, r.height);
       canvas!.width = Math.round(W * dpr);
@@ -185,11 +199,16 @@ export function DotPortrait({ id, className, started = true }: { id?: string; cl
     const ptr = { x: -9999, y: -9999, active: false };
     const rings: { x: number; y: number; t: number; target: number }[] = [];
     const setPtr = (e: PointerEvent) => {
-      const r = root!.getBoundingClientRect();
+      const r = cachedRect ?? root!.getBoundingClientRect();
+      cachedRect = r;
       ptr.x = e.clientX - r.left;
       ptr.y = e.clientY - r.top;
       ptr.active = true;
     };
+    const invalidateRect = () => {
+      cachedRect = null;
+    };
+    addEventListener('scroll', invalidateRect, { passive: true });
     const onDown = (e: PointerEvent) => {
       setPtr(e);
       /* A ripple is drawn as a full circle, but the canvas is a finite
@@ -245,16 +264,8 @@ export function DotPortrait({ id, className, started = true }: { id?: string; cl
       if (!introDone && ip >= 1) introDone = true;
 
       ctx!.clearRect(0, 0, W, H);
-      const cs = getComputedStyle(root!);
-      const pal = readPalette();
-      ctx!.fillStyle = pal.base;
-      // Per-theme geometry. Light mode wants smaller, airier dots (a solid
-      // black halftone reads much heavier than a white one), so the scale
-      // and the in-radius are theme tokens rather than constants.
-      const dotScale = Number(cs.getPropertyValue('--dot-scale')) || 1;
-      const dotFill = Number(cs.getPropertyValue('--dot-fill')) || 0.45;
-
-      const base = scale * dotFill * dotScale;
+      ctx!.fillStyle = cachedColor;
+      const base = scale * cachedDotFill * cachedDotScale;
       const R = hoverR;
       const R2 = R * R;
       const tm = now / 1000;
@@ -320,11 +331,13 @@ export function DotPortrait({ id, className, started = true }: { id?: string; cl
       }
     }
 
-    // Seed the per-theme size mapping before the first frame paints; from then
-    // on readPalette() re-applies it whenever the theme flips.
-    readPalette();
+    // Seed cached theme CSS vars before the first frame paints, and only
+    // re-read them when `data-theme` flips (zero getComputedStyle per frame).
+    syncThemeVars();
     applySizeMapping();
     lastInvert = invert;
+    const themeObs = new MutationObserver(syncThemeVars);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
     layout();
     seedIntro();
@@ -365,6 +378,8 @@ export function DotPortrait({ id, className, started = true }: { id?: string; cl
       clearTimeout(rt);
       ro.disconnect();
       io.disconnect();
+      themeObs.disconnect();
+      removeEventListener('scroll', invalidateRect);
       root.removeEventListener('pointermove', setPtr);
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointerleave', leave);

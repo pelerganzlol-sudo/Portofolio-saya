@@ -7,7 +7,7 @@ const INT = 'a,button,[role="button"],input,textarea,select,summary,label,.sv,.m
 
 /**
  * Custom cursor + background spotlight + card tilt + magnetic buttons.
- * Only active on precise-pointer devices without reduced-motion.
+ * Optimized to avoid per-frame layout reads / repaints and sleep when idle.
  */
 export function GlobalEffects() {
   const spotRef = useRef<HTMLDivElement>(null);
@@ -26,16 +26,80 @@ export function GlobalEffects() {
     let moved = false;
     let raf = 0;
 
-    // Trailing dot particles + ring that snaps to small interactive controls
-    const trail = Array.from({ length: 7 }, (_, i) => {
+    // 4 trailing dot particles (lighter GPU blend cost than 7)
+    const trail = Array.from({ length: 4 }, (_, i) => {
       const el = document.createElement('i');
       el.className = 'cur-t';
       el.style.opacity = '0';
-      el.style.width = el.style.height = `${7 - i * 0.7}px`;
+      el.style.width = el.style.height = `${6.5 - i * 1.1}px`;
       document.body.appendChild(el);
       return { el, x: pos.x, y: pos.y };
     });
+
+    // Cached snap geometry (measured only on pointerover / scroll, never per-frame)
     let snap: HTMLElement | null = null;
+    let snapBox: { cx: number; cy: number; w: number; h: number; r: number } | null = null;
+
+    const applyRingSnap = (box: typeof snapBox) => {
+      if (box) {
+        const w = box.w + 12;
+        const h = box.h + 12;
+        ring.style.width = `${w}px`;
+        ring.style.height = `${h}px`;
+        ring.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`;
+        ring.style.borderRadius = `${box.r}px`;
+      } else {
+        ring.style.width = ring.style.height = ring.style.margin = ring.style.borderRadius = '';
+      }
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
+    const loop = () => {
+      raf = 0;
+      const tx = snapBox ? snapBox.cx : pos.x;
+      const ty = snapBox ? snapBox.cy : pos.y;
+      const dx = tx - rp.x;
+      const dy = ty - rp.y;
+      const vx = dx * 0.22;
+      const vy = dy * 0.22;
+      rp.x += vx;
+      rp.y += vy;
+
+      spot.style.transform = `translate3d(${pos.x - 260}px,${pos.y - 260}px,0)`;
+      if (snapBox) {
+        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0)`;
+      } else {
+        const k = ring.classList.contains('v') ? 0 : Math.min(Math.hypot(vx, vy) / 42, 0.45);
+        const a = Math.atan2(vy, vx);
+        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0) rotate(${a}rad) scale(${1 + k},${1 - k * 0.5}) rotate(${-a}rad)`;
+      }
+
+      let px = pos.x;
+      let py = pos.y;
+      let maxTrailDist = 0;
+      for (let i = 0; i < trail.length; i++) {
+        const d = trail[i];
+        const tdx = px - d.x;
+        const tdy = py - d.y;
+        d.x += tdx * 0.45;
+        d.y += tdy * 0.45;
+        const dist = Math.abs(tdx) + Math.abs(tdy);
+        if (dist > maxTrailDist) maxTrailDist = dist;
+        d.el.style.transform = `translate3d(${d.x}px,${d.y}px,0)`;
+        d.el.style.opacity = moved && !snapBox ? '0.5' : '0';
+        px = d.x;
+        py = d.y;
+      }
+      dot.style.transform = `translate3d(${pos.x}px,${pos.y}px,0)`;
+
+      // Sleep rAF when cursor and trail have converged
+      if (Math.abs(dx) + Math.abs(dy) > 0.35 || maxTrailDist > 0.35) {
+        schedule();
+      }
+    };
 
     const onMove = (e: PointerEvent) => {
       pos.x = e.clientX;
@@ -44,55 +108,44 @@ export function GlobalEffects() {
         moved = true;
         rp.x = pos.x;
         rp.y = pos.y;
+        for (const d of trail) {
+          d.x = pos.x;
+          d.y = pos.y;
+        }
         ring.classList.add('on');
         dot.classList.add('on');
       }
+      schedule();
     };
     const onLeave = () => {
       ring.classList.remove('on');
       dot.classList.remove('on');
       moved = false;
+      snap = null;
+      snapBox = null;
+      applyRingSnap(null);
+      for (const d of trail) d.el.style.opacity = '0';
     };
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
-      spot.style.transform = `translate3d(${pos.x - 260}px,${pos.y - 260}px,0)`;
-      spot.style.backgroundPosition = `${260 - pos.x}px ${260 - pos.y}px`;
-      const box = snap?.isConnected ? snap.getBoundingClientRect() : null;
-      const tx = box ? box.left + box.width / 2 : pos.x;
-      const ty = box ? box.top + box.height / 2 : pos.y;
-      const vx = (tx - rp.x) * 0.2;
-      const vy = (ty - rp.y) * 0.2;
-      rp.x += vx;
-      rp.y += vy;
-      if (box && snap) {
-        Object.assign(ring.style, {
-          width: `${box.width + 12}px`,
-          height: `${box.height + 12}px`,
-          margin: `${-(box.height + 12) / 2}px 0 0 ${-(box.width + 12) / 2}px`,
-          borderRadius: `${parseFloat(getComputedStyle(snap).borderRadius) + 6 || 12}px`,
-        });
-        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0)`;
-      } else {
-        ring.style.width = ring.style.height = ring.style.margin = ring.style.borderRadius = '';
-        // Stretch ring along velocity when moving fast
-        const k = ring.classList.contains('v') ? 0 : Math.min(Math.hypot(vx, vy) / 40, 0.55);
-        const a = Math.atan2(vy, vx);
-        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0) rotate(${a}rad) scale(${1 + k},${1 - k * 0.55}) rotate(${-a}rad)`;
+    const onScrollInvalidate = () => {
+      if (snap && snap.isConnected) {
+        const r = snap.getBoundingClientRect();
+        snapBox = {
+          cx: r.left + r.width / 2,
+          cy: r.top + r.height / 2,
+          w: r.width,
+          h: r.height,
+          r: snapBox?.r ?? 12,
+        };
+        schedule();
+      } else if (snap) {
+        snap = null;
+        snapBox = null;
+        applyRingSnap(null);
       }
-      let px = pos.x;
-      let py = pos.y;
-      trail.forEach((d) => {
-        d.x += (px - d.x) * 0.45;
-        d.y += (py - d.y) * 0.45;
-        d.el.style.transform = `translate3d(${d.x}px,${d.y}px,0)`;
-        d.el.style.opacity = moved && !snap ? '0.55' : '0';
-        px = d.x;
-        py = d.y;
-      });
-      dot.style.transform = `translate3d(${pos.x}px,${pos.y}px,0)`;
     };
-    raf = requestAnimationFrame(loop);
+
     addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('scroll', onScrollInvalidate, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
 
     const onOver = (e: PointerEvent) => {
@@ -101,15 +154,35 @@ export function GlobalEffects() {
       if (c) {
         ring.classList.add('v');
         ring.classList.remove('h');
+        snap = null;
+        snapBox = null;
+        applyRingSnap(null);
         const span = ring.firstElementChild;
         if (span) span.textContent = c.dataset.cur ?? '';
+        schedule();
         return;
       }
       ring.classList.remove('v');
       const hit = t.closest<HTMLElement>(INT);
-      // Only wrap small interactive elements; larger areas expand the ring
-      snap = hit && hit.offsetWidth < 320 && hit.offsetHeight < 80 && hit.offsetWidth > 0 ? hit : null;
+      const nextSnap = hit && hit.offsetWidth < 320 && hit.offsetHeight < 80 && hit.offsetWidth > 0 ? hit : null;
+      if (nextSnap !== snap) {
+        snap = nextSnap;
+        if (snap) {
+          const r = snap.getBoundingClientRect();
+          snapBox = {
+            cx: r.left + r.width / 2,
+            cy: r.top + r.height / 2,
+            w: r.width,
+            h: r.height,
+            r: (parseFloat(getComputedStyle(snap).borderRadius) || 6) + 6,
+          };
+        } else {
+          snapBox = null;
+        }
+        applyRingSnap(snapBox);
+      }
       ring.classList.toggle('h', !!hit && !snap);
+      schedule();
     };
     const onDown = () => ring.classList.add('dn');
     const onUp = () => ring.classList.remove('dn');
@@ -170,6 +243,7 @@ export function GlobalEffects() {
       cancelAnimationFrame(raf);
       trail.forEach((d) => d.el.remove());
       removeEventListener('pointermove', onMove);
+      removeEventListener('scroll', onScrollInvalidate);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('pointerover', onOver);
       document.removeEventListener('pointerdown', onDown);
