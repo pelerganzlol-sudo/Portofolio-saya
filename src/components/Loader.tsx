@@ -302,7 +302,7 @@ export function PageShell({ children, onlyHistory = false }: { children: React.R
     }
 
     await cover;
-    await wait(260);
+    await wait(80);
     if (!to.includes('#')) {
       scrollToTop(true);
     }

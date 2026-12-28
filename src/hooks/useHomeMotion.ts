@@ -28,7 +28,8 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>, key: string) 
             start: 'top top',
             end: () => `+=${dist()}`,
             pin: true,
-            scrub: 0.6,
+            anticipatePin: 1,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });

@@ -193,7 +193,23 @@ function Testimonials() {
         {/* `ts-rated` marks the quotes declared in JSON-LD `reviewCount`: the
             ones visible without scrolling. The rest sit further along the rail. */}
         <div className="tsm-wrap">
-          <div className="tsm tsm-rail" tabIndex={0} role="region" aria-label={t('Client testimonials', 'Testimoni klien', '客户评价')}>
+          <div
+            className="tsm tsm-rail"
+            tabIndex={0}
+            role="region"
+            aria-label={t('Client testimonials', 'Testimoni klien', '客户评价')}
+            onWheel={(e) => {
+              const el = e.currentTarget;
+              if (e.shiftKey && e.deltaY !== 0) {
+                e.preventDefault();
+                e.stopPropagation();
+                el.scrollLeft += e.deltaY;
+              } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                e.stopPropagation();
+                el.scrollLeft += e.deltaX;
+              }
+            }}
+          >
             {items.map((x, i) => (
               <figure className={i < HOME_REVIEW_COUNT ? 'ts rv ts-rated' : 'ts rv'} key={x.name}>
                 <div className="ts-h">
