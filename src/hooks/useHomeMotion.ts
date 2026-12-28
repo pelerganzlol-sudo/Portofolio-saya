@@ -19,17 +19,17 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>, key: string) 
       const track = q('#projects .pg')[0] as HTMLElement | undefined;
       if (track) {
         free('#projects .pg > *');
-        const dist = () => Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
+        const dist = () => Math.max(0, track.scrollWidth - track.parentElement!.clientWidth + 48);
         gsap.to(track, {
           x: () => -dist(),
-          ease: 'none',
+          ease: 'sine.inOut',
           scrollTrigger: {
             trigger: '#projects',
             start: 'top top',
             end: () => `+=${dist()}`,
             pin: true,
             anticipatePin: 1,
-            scrub: true,
+            scrub: 0.45,
             invalidateOnRefresh: true,
           },
         });

@@ -175,6 +175,52 @@ function Testimonials() {
   // `reviewCount`, so every rated item really is on the page.
   const items = S.testimonials;
   const reveal = useReveal<HTMLDivElement>([items.length, lang]);
+  const railRef = useRef<HTMLDivElement>(null);
+  const wheelState = useRef({ target: 0, raf: 0, active: false });
+
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const st = wheelState.current;
+
+    const onWheel = (e: WheelEvent) => {
+      const isShift = e.shiftKey && e.deltaY !== 0;
+      const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!isShift && !isHoriz) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const delta = isShift ? e.deltaY : e.deltaX;
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      if (!st.active) {
+        st.target = el.scrollLeft;
+        st.active = true;
+      }
+      st.target = Math.max(0, Math.min(max, st.target + delta));
+
+      const step = () => {
+        const diff = st.target - el.scrollLeft;
+        if (Math.abs(diff) < 0.8) {
+          el.scrollLeft = st.target;
+          st.raf = 0;
+          st.active = false;
+          return;
+        }
+        el.scrollLeft += diff * 0.18;
+        st.raf = requestAnimationFrame(step);
+      };
+      if (!st.raf) st.raf = requestAnimationFrame(step);
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      if (st.raf) cancelAnimationFrame(st.raf);
+      st.raf = 0;
+      st.active = false;
+    };
+  }, []);
 
   return (
     <div ref={reveal}>
@@ -194,21 +240,11 @@ function Testimonials() {
             ones visible without scrolling. The rest sit further along the rail. */}
         <div className="tsm-wrap">
           <div
+            ref={railRef}
             className="tsm tsm-rail"
             tabIndex={0}
             role="region"
             aria-label={t('Client testimonials', 'Testimoni klien', '客户评价')}
-            onWheel={(e) => {
-              const el = e.currentTarget;
-              if (e.shiftKey && e.deltaY !== 0) {
-                e.preventDefault();
-                e.stopPropagation();
-                el.scrollLeft += e.deltaY;
-              } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                e.stopPropagation();
-                el.scrollLeft += e.deltaX;
-              }
-            }}
           >
             {items.map((x, i) => (
               <figure className={i < HOME_REVIEW_COUNT ? 'ts rv ts-rated' : 'ts rv'} key={x.name}>

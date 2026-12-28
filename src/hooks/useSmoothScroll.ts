@@ -28,7 +28,11 @@ export function useSmoothScroll() {
   const location = useLocation();
 
   useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Disable Lenis on mobile / touch devices and for reduced-motion users
+    const isDesktopFine =
+      matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      matchMedia('(min-width: 980px)').matches;
+    if (!isDesktopFine || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // Prevent browser native scroll restoration from fighting Lenis on navigation
     if ('scrollRestoration' in history) {

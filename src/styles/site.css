@@ -1892,6 +1892,9 @@ footer .copy{padding-right:4.5rem}
 html,body{overflow-x:clip}
 .tsm-rail{scroll-snap-type:x proximity}
 .tsm-rail>.ts{scroll-snap-stop:normal}
+@media (hover:hover) and (pointer:fine) and (min-width:980px){
+  .tsm-rail{scroll-snap-type:none}
+}
 .hm-page .sec>.sec-head .sec-title{line-height:1.12;padding-bottom:.14em}
 .hm-page #projects>.sec-head .sec-title{margin-bottom:2rem}
 .hm-page #projects .pg .tags{padding-right:3.4rem}
