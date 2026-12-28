@@ -46,7 +46,17 @@ export function useSmoothScroll() {
       lerp: 0.1,
       anchors: true,
       allowNestedScroll: true,
-      virtualScroll: () => !isLocked(),
+      virtualScroll: ({ event }) => {
+        if (isLocked()) return false;
+        if (event instanceof WheelEvent) {
+          const target = event.target as Element | null;
+          const isHorizRail = !!target?.closest?.('.tsm-rail');
+          if (isHorizRail && (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))) {
+            return false;
+          }
+        }
+        return true;
+      },
       prevent: (n) => n.getAttribute('role') === 'dialog',
     });
 
