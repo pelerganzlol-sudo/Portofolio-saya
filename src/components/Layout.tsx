@@ -7,6 +7,7 @@ import { DetailModal } from './DetailModal';
 import { PageShell } from './Loader';
 import { Seo } from './Seo';
 import { Analytics } from './Analytics';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { UIProvider } from '../lib/ui';
 import { ChatProvider } from '../lib/chat';
 import { CatalogProvider, LanguageProvider } from '../lib/catalog';
@@ -21,6 +22,8 @@ import { ThemeProvider } from '../lib/theme';
 function Content() {
   const location = useLocation();
   const skipLoader = Boolean((location.state as { skipLoader?: boolean } | null)?.skipLoader);
+
+  useSmoothScroll();
 
   // Scroll restoration on route change. (Listening to `location` directly is
   // intentional: a hash-only change also needs the scroll reset.)

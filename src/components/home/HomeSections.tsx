@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { HOME_REVIEW_COUNT, S, waLink } from '../../data/site';
 import { isFinePointer, isReducedMotion } from '../../lib/utils';
 import { CountUp, InteractiveTitle, useReveal } from '../../hooks/useReveal';
-import { CertCard, ProjectCard } from '../Cards';
+import { ProjectCard } from '../Cards';
 import { useLanguage } from '../../lib/catalog';
 import { LiveStats, fetchGithubCalendar } from './LiveStats';
 import { SkillLogo } from '../SkillLogo';
@@ -99,9 +99,11 @@ function Section({
 }) {
   return (
     <section className="sec" id={id}>
-      <div className="kick rv">{kick}</div>
-      <InteractiveTitle text={title} className="sec-title" />
-      {children}
+      <header className="sec-head">
+        <div className="kick rv">{kick}</div>
+        <InteractiveTitle text={title} className="sec-title" />
+      </header>
+      <div className="sec-body">{children}</div>
     </section>
   );
 }
@@ -585,6 +587,8 @@ export function KeyFacts() {
   );
 }
 
+import { useHomeMotion } from '../../hooks/useHomeMotion';
+import { CertShowcase } from './CertShowcase';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 
 /* ---------- Home page sections ---------- */
@@ -600,13 +604,15 @@ export function HomeSections() {
   const isMobile = useIsMobile();
   const t = (en: string, id: string, zh?: string) => (lang === 'zh' ? zh || en : lang === 'en' ? en : id);
 
+  useHomeMotion(rootRef, `${lang}-${isMobile}`);
+
   // Sliced from the front of `featuredProjects`, ranked by `BEST_ORDER` in
   // `site.ts`. The rest stay one click away via "All N projects", and every
   // counter elsewhere still reports the true total.
   const shownProjects = S.featuredProjects.slice(0, isMobile ? HOME_PROJECTS_MOBILE : HOME_PROJECTS_DESKTOP);
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="hm-page">
       <Marquee />
 
       <Section
@@ -751,11 +757,7 @@ export function HomeSections() {
       </Section>
 
       <Section id="certs" kick={t('Certificates', 'Sertifikat', '证书')} title={t('Validated skills.', 'Skill yang tervalidasi.', '经过验证的技能。')}>
-        <div className="cg">
-          {S.featuredCerts.map((c) => (
-            <CertCard key={c.id} c={c} i={S.certs.findIndex((x) => x.id === c.id)} />
-          ))}
-        </div>
+        <CertShowcase />
         <p className="rv" style={{ marginTop: '1.5rem' }}>
           <Link className="btn2" to="/certificates">
             {t(

@@ -26,6 +26,17 @@ export function GlobalEffects() {
     let moved = false;
     let raf = 0;
 
+    // Trailing dot particles + ring that snaps to small interactive controls
+    const trail = Array.from({ length: 7 }, (_, i) => {
+      const el = document.createElement('i');
+      el.className = 'cur-t';
+      el.style.opacity = '0';
+      el.style.width = el.style.height = `${7 - i * 0.7}px`;
+      document.body.appendChild(el);
+      return { el, x: pos.x, y: pos.y };
+    });
+    let snap: HTMLElement | null = null;
+
     const onMove = (e: PointerEvent) => {
       pos.x = e.clientX;
       pos.y = e.clientY;
@@ -46,9 +57,38 @@ export function GlobalEffects() {
       raf = requestAnimationFrame(loop);
       spot.style.transform = `translate3d(${pos.x - 260}px,${pos.y - 260}px,0)`;
       spot.style.backgroundPosition = `${260 - pos.x}px ${260 - pos.y}px`;
-      rp.x += (pos.x - rp.x) * 0.2;
-      rp.y += (pos.y - rp.y) * 0.2;
-      ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0)`;
+      const box = snap?.isConnected ? snap.getBoundingClientRect() : null;
+      const tx = box ? box.left + box.width / 2 : pos.x;
+      const ty = box ? box.top + box.height / 2 : pos.y;
+      const vx = (tx - rp.x) * 0.2;
+      const vy = (ty - rp.y) * 0.2;
+      rp.x += vx;
+      rp.y += vy;
+      if (box && snap) {
+        Object.assign(ring.style, {
+          width: `${box.width + 12}px`,
+          height: `${box.height + 12}px`,
+          margin: `${-(box.height + 12) / 2}px 0 0 ${-(box.width + 12) / 2}px`,
+          borderRadius: `${parseFloat(getComputedStyle(snap).borderRadius) + 6 || 12}px`,
+        });
+        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0)`;
+      } else {
+        ring.style.width = ring.style.height = ring.style.margin = ring.style.borderRadius = '';
+        // Stretch ring along velocity when moving fast
+        const k = ring.classList.contains('v') ? 0 : Math.min(Math.hypot(vx, vy) / 40, 0.55);
+        const a = Math.atan2(vy, vx);
+        ring.style.transform = `translate3d(${rp.x}px,${rp.y}px,0) rotate(${a}rad) scale(${1 + k},${1 - k * 0.55}) rotate(${-a}rad)`;
+      }
+      let px = pos.x;
+      let py = pos.y;
+      trail.forEach((d) => {
+        d.x += (px - d.x) * 0.45;
+        d.y += (py - d.y) * 0.45;
+        d.el.style.transform = `translate3d(${d.x}px,${d.y}px,0)`;
+        d.el.style.opacity = moved && !snap ? '0.55' : '0';
+        px = d.x;
+        py = d.y;
+      });
       dot.style.transform = `translate3d(${pos.x}px,${pos.y}px,0)`;
     };
     raf = requestAnimationFrame(loop);
@@ -66,7 +106,10 @@ export function GlobalEffects() {
         return;
       }
       ring.classList.remove('v');
-      ring.classList.toggle('h', !!t.closest(INT));
+      const hit = t.closest<HTMLElement>(INT);
+      // Only wrap small interactive elements; larger areas expand the ring
+      snap = hit && hit.offsetWidth < 320 && hit.offsetHeight < 80 && hit.offsetWidth > 0 ? hit : null;
+      ring.classList.toggle('h', !!hit && !snap);
     };
     const onDown = () => ring.classList.add('dn');
     const onUp = () => ring.classList.remove('dn');
@@ -125,6 +168,7 @@ export function GlobalEffects() {
 
     return () => {
       cancelAnimationFrame(raf);
+      trail.forEach((d) => d.el.remove());
       removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('pointerover', onOver);
