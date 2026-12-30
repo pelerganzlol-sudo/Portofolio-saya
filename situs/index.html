@@ -14,7 +14,7 @@ nav a{text-decoration:none;font-size:14px;color:#bbb}
 nav b{margin-right:auto}
 header,section{max-width:900px;margin:auto;padding:48px 20px}
 header{text-align:center;padding-top:20px}
-canvas{width:100%;max-width:460px;aspect-ratio:1}
+canvas{touch-action:pan-y;width:100%;max-width:460px;aspect-ratio:1}
 h1{font-size:44px;line-height:1.1;margin:12px 0}
 h2{font-size:30px;line-height:1.2;margin-bottom:20px}
 .kecil{letter-spacing:.25em;font-size:12px;color:#999;text-transform:uppercase}
@@ -98,7 +98,7 @@ footer{text-align:center;padding:40px 20px;color:#777;font-size:13px}
 </ul>
 </section>
 
-<footer>Portofolio R, si kucing.<br>Foto jenis kucing dari Wikimedia Commons. Foto meme dari internet, milik pembuat aslinya. Foto utama: Anton Petrov (CC0).</footer>
+<footer>Portofolio R, si kucing.<br>Foto jenis kucing dari Wikimedia Commons. Foto meme, lagu, suara, dan anak kucing berjalan dari internet/TikTok, milik pembuat aslinya. Foto utama: Anton Petrov (CC0).</footer>
 
 <script>
 const W='https://commons.wikimedia.org/wiki/';
@@ -112,22 +112,87 @@ for(const [n,f,d,k] of jenis){
  document.getElementById('daftar').insertAdjacentHTML('beforeend',
  `<div class="kartu"><img loading="lazy" alt="Kucing ${n}" src="${W}Special:FilePath/${encodeURIComponent(f)}?width=640"><h3>${n}</h3><p>${d}</p><small><a href="${W}File:${encodeURIComponent(f)}">Foto: ${k}</a></small></div>`);
 }
+const kv=document.getElementById('titik'),g=kv.getContext('2d'),titik=[],jari={x:-999,y:-999};
 const img=new Image();
 img.onload=()=>{
- const N=100,k=document.createElement('canvas');k.width=k.height=N;
+ const N=90,k=document.createElement('canvas');k.width=k.height=N;
  const c=k.getContext('2d'),s=Math.min(img.width,img.height);
  c.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);
- const p=c.getImageData(0,0,N,N).data,g=document.getElementById('titik').getContext('2d');
- g.fillStyle='#fff';
+ const p=c.getImageData(0,0,N,N).data;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-  const i=(y*N+x)*4,v=(p[i]*.3+p[i+1]*.6+p[i+2]*.1)/255;
-  const tepi=Math.hypot(x-N/2,y-N/2)/(N/2);
-  if(tepi>1)continue;
-  g.globalAlpha=Math.min(1,(1-tepi)*3);
-  g.beginPath();g.arc(x*9+4.5,y*9+4.5,Math.pow(v,1.3)*5,0,7);g.fill();
+  const i=(y*N+x)*4,v=(p[i]*.3+p[i+1]*.6+p[i+2]*.1)/255,tepi=Math.hypot(x-N/2,y-N/2)/(N/2);
+  const r=Math.pow(v,1.3)*5.5,a=Math.min(1,(1-tepi)*3);
+  if(tepi<1&&r>.4)titik.push({x:x*10+5,y:y*10+5,px:Math.random()*900,py:Math.random()*900,vx:0,vy:0,r,a});
  }
+ gambar();
 };
+function gambar(){
+ g.clearRect(0,0,900,900);g.fillStyle='#fff';
+ for(const t of titik){
+  const dx=t.px-jari.x,dy=t.py-jari.y,d=Math.hypot(dx,dy);
+  if(d<140&&d>.1){const f=(1-d/140)*7;t.vx+=dx/d*f;t.vy+=dy/d*f;}
+  t.vx=(t.vx+(t.x-t.px)*.055)*.84;t.vy=(t.vy+(t.y-t.py)*.055)*.84;
+  t.px+=t.vx;t.py+=t.vy;
+  g.globalAlpha=t.a;g.beginPath();g.arc(t.px,t.py,t.r,0,7);g.fill();
+ }
+ requestAnimationFrame(gambar);
+}
+const arah=e=>{const b=kv.getBoundingClientRect();jari.x=(e.clientX-b.left)*900/b.width;jari.y=(e.clientY-b.top)*900/b.height;};
+const lepas=()=>{jari.x=jari.y=-999;};
+kv.addEventListener('mousemove',arah);
+kv.addEventListener('mouseleave',lepas);
+kv.addEventListener('touchstart',e=>arah(e.touches[0]),{passive:true});
+kv.addEventListener('touchmove',e=>arah(e.touches[0]),{passive:true});
+kv.addEventListener('touchend',()=>setTimeout(lepas,50));
+kv.addEventListener('touchcancel',lepas);
 img.src='kucing.jpg';
+</script>
+<style>
+#mulai{position:fixed;inset:0;z-index:9;background:#0d0d0df2;border:0;color:#fff;font:700 22px/1.6 system-ui,sans-serif;width:100%}
+#mulai small{display:block;font-weight:400;font-size:14px;color:#999}
+#anak{position:fixed;left:0;top:0;z-index:5;width:91px;height:112px;border:0;padding:0;background:url(kucing_jalan.webp) 0 0/600% 600%;cursor:pointer;touch-action:manipulation}
+#anak[hidden],#mulai[hidden],#suara[hidden]{display:none}
+#suara{position:fixed;right:14px;bottom:14px;z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid #444;background:#1a1a1a;font-size:20px}
+</style>
+<button id="mulai">🐾 Ketuk untuk masuk<small>Nyalakan volume HP-mu</small></button>
+<button id="anak" hidden aria-label="Anak kucing, ketuk untuk mengeong"></button>
+<button id="suara" hidden aria-label="Matikan atau nyalakan suara">🔊</button>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),anak=el('anak'),lagu=new Audio('lagu.mp3'),meong=[1,2,3].map(n=>new Audio('meong'+n+'.mp3'));
+lagu.loop=true;lagu.volume=.3;
+let bisu=false,terakhir=0,x=innerWidth,y=innerHeight*.65,tx=innerWidth-110,ty=innerHeight*.65,frame=0,lalu=0;
+function bunyi(n){
+ if(bisu)return;
+ terakhir=Date.now();
+ const a=meong[n??Math.floor(Math.random()*3)];a.currentTime=0;a.play().catch(()=>{});
+}
+el('mulai').onclick=()=>{
+ el('mulai').hidden=true;anak.hidden=el('suara').hidden=false;
+ lagu.play().catch(()=>{});
+ bunyi(0);
+ meong.slice(1).forEach(a=>a.load());
+ requestAnimationFrame(jalan);
+};
+el('suara').onclick=()=>{
+ bisu=!bisu;el('suara').textContent=bisu?'🔇':'🔊';
+ if(bisu){lagu.pause();meong.forEach(a=>a.pause());}else lagu.play().catch(()=>{});
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lagu.pause();else if(!bisu&&el('mulai').hidden)lagu.play().catch(()=>{});});
+function tuju(px,py){
+ tx=Math.max(0,Math.min(innerWidth-91,px-45));ty=Math.max(50,Math.min(innerHeight-112,py-120));
+ if(el('mulai').hidden&&Date.now()-terakhir>6000)bunyi();
+}
+addEventListener('mousemove',e=>tuju(e.clientX,e.clientY));
+for(const j of['touchstart','touchmove'])addEventListener(j,e=>{if(!e.target.closest('button,a'))tuju(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+anak.onclick=()=>bunyi();
+function jalan(t){
+ x+=(tx-x)*.06;y+=(ty-y)*.06;
+ anak.style.transform=`translate(${x}px,${y}px)`;
+ if(t-lalu>125){lalu=t;frame=(frame+1)%36;anak.style.backgroundPosition=`${frame%6*20}% ${Math.floor(frame/6)*20}%`;}
+ requestAnimationFrame(jalan);
+}
+})();
 </script>
 </body>
 </html>
