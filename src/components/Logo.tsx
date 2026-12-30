@@ -35,7 +35,7 @@ export function Logo({
       src={MARK_SRC}
       width={size}
       height={size}
-      alt={title ?? 'FIQTOR Brand Mark'}
+      alt={title ?? 'R Brand Mark'}
       aria-hidden={title ? undefined : undefined}
       decoding="async"
       draggable={false}
@@ -53,7 +53,7 @@ export function Brand({ size = 26, mark = false }: { size?: number; mark?: boole
   return (
     <>
       {mark && <Logo size={size} className="brand-mark" />}
-      <span className="brand-txt">FIQTOR</span>
+      <span className="brand-txt">R</span>
     </>
   );
 }

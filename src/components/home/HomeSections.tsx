@@ -723,9 +723,9 @@ export function HomeSections() {
             </p>
             <p className="about-aka rv">
               {t(
-                'On every platform the name is simply FIQTOR; Taufiiqul Hakim is the name that appears on certificates and official documents.',
-                'Di semua platform namanya cukup FIQTOR; Taufiiqul Hakim adalah nama yang tercantum pada sertifikat dan dokumen resmi.',
-                '在所有平台上名称都是 FIQTOR, Taufiiqul Hakim 是出现在证书和官方文件上的名字.',
+                'On every platform the name is simply R; Taufiiqul Hakim is the name that appears on certificates and official documents.',
+                'Di semua platform namanya cukup R; Taufiiqul Hakim adalah nama yang tercantum pada sertifikat dan dokumen resmi.',
+                '在所有平台上名称都是 R, Taufiiqul Hakim 是出现在证书和官方文件上的名字.',
               )}
             </p>
             <Link className="btn2 rv" to="/career" style={{ display: 'inline-block', marginTop: '1.4rem' }}>

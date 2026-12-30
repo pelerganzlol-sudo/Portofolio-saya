@@ -520,7 +520,7 @@ const baseGraph = (cfg: SeoConfig) => {
       givenName: 'Taufiiqul',
       familyName: 'Hakim',
       alternateName: [LEGAL_NAME, OWNER_ALIAS],
-      /** Legal name is exposed for machines (résumé, LinkedIn) only — the UI shows FIQTOR. */
+      /** Legal name is exposed for machines (résumé, LinkedIn) only — the UI shows R. */
       additionalName: LEGAL_NAME,
       jobTitle: cfg.jobTitle,
       description: cfg.headline,

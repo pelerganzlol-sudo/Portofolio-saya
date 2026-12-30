@@ -196,7 +196,7 @@ export const PROJECTS_ZH: Record<string, ProjectZhData> = {
     tags: ["特色餐饮", "AJAX", "RESTful API", "二维码技术"],
   },
   "Personal Website (v1.4)": {
-    title: "FIQTOR 个人作品集网站 (v1.4)",
+    title: "R 个人作品集网站 (v1.4)",
     desc: "早期的个人全栈技术作品集网站，全面呈现工程技能树、实战交付案例、专业资质证书与社交联系方式。作为对外技术实力的可信背书窗口，帮助访客与合作伙伴在第一时间深入了解我的技术实力与代表作品。（当前浏览的正是全新重构的第 3 代版本）。",
     tags: ["个人作品集", "个人品牌建设", "UI/UX 设计"],
   },

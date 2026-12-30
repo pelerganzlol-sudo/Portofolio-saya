@@ -10,27 +10,27 @@
 
 /**
  * The name used everywhere in the UI, metadata and navigation is simply
- * "FIQTOR". The legal / real name is intentionally NOT used as a display name;
+ * "R". The legal / real name is intentionally NOT used as a display name;
  * it only appears in the About section ("previously known as …"), inside the
  * résumé PDFs, and — for machine-readable identity only — in structured data.
  */
-export const BRAND_NAME = 'FIQTOR';
+export const BRAND_NAME = 'R';
 
 /** Public display name. This is the name shown to visitors. */
-export const OWNER_NAME = 'FIQTOR';
+export const OWNER_NAME = 'R';
 
 /** Legal name. Rendered ONLY in the About section and in structured data. */
 export const LEGAL_NAME = 'Taufiiqul Hakim';
 
 /** Owner's online alias / handle (without the leading @). */
-export const OWNER_ALIAS = 'FIQTOR';
+export const OWNER_ALIAS = 'R';
 
 /** Job title / role. */
 export const JOB_TITLE = 'AI & Software Engineer';
 
 /** Short headline / tagline used in metadata. */
 export const HEADLINE =
-  'FIQTOR is an AI and software engineer from Indonesia building full stack web applications, AI automation, and business systems.';
+  'R is an AI and software engineer from Indonesia building full stack web applications, AI automation, and business systems.';
 
 /** Years of professional experience. */
 export const YEARS_OF_EXPERIENCE = 5;
@@ -89,10 +89,10 @@ export const SOCIAL_LINKS = {
 } as const;
 
 /** GitHub username (public — tokens stay on the backend). */
-export const GITHUB_USERNAME = 'FIQTOR';
+export const GITHUB_USERNAME = 'R';
 
 /** WakaTime username (public — the API key stays on the backend). */
-export const WAKATIME_USERNAME = 'FIQTOR';
+export const WAKATIME_USERNAME = 'R';
 
 /** Timezone used by the footer clock. */
 export const TIMEZONE = 'Asia/Jakarta';

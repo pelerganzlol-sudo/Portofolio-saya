@@ -131,7 +131,7 @@ export default function Contact() {
       name: 'WhatsApp',
       value: '+' + S.wa,
       href: `https://wa.me/${S.wa}?text=${encodeURIComponent(
-        t('Hi FIQTOR! I found your site and would like to talk about a project.', 'Halo FIQTOR! Saya dari situs Anda dan ingin membahas proyek.', '你好 FIQTOR！我浏览了你的个人网站，想探讨一个项目合作。'),
+        t('Hi R! I found your site and would like to talk about a project.', 'Halo R! Saya dari situs Anda dan ingin membahas proyek.', '你好 R！我浏览了你的个人网站，想探讨一个项目合作。'),
       )}`,
       copy: '+' + S.wa,
       primary: true,

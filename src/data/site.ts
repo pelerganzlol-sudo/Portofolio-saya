@@ -640,7 +640,7 @@ const career: CareerItem[] = careerRaw.toSorted((a, b) => {
 export interface SiteConfig {
   name: string;
   alias: string;
-  /** Public display name — "FIQTOR". */
+  /** Public display name — "R". */
   owner: string;
   /** Legal name. Only surfaced in the About section and structured data. */
   legalName: string;
