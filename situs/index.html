@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R | Portofolio Kucing</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#0d0d0d;color:#f2f2f2;font:16px/1.65 system-ui,sans-serif}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:2;background:#0d0d0dee;display:flex;gap:16px;padding:14px 20px;overflow-x:auto;border-bottom:1px solid #262626;white-space:nowrap}
+nav a{text-decoration:none;font-size:14px;color:#bbb}
+nav b{margin-right:auto}
+header,section{max-width:900px;margin:auto;padding:48px 20px}
+header{text-align:center;padding-top:20px}
+canvas{width:100%;max-width:460px;aspect-ratio:1}
+h1{font-size:44px;line-height:1.1;margin:12px 0}
+h2{font-size:30px;line-height:1.2;margin-bottom:20px}
+.kecil{letter-spacing:.25em;font-size:12px;color:#999;text-transform:uppercase}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kartu{border:1px solid #2b2b2b;border-radius:18px;padding:18px;overflow:hidden}
+.kartu img{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
+.kartu small{color:#888}
+.chip{display:inline-block;border:1px solid #333;border-radius:99px;padding:8px 16px;margin:0 6px 10px 0}
+.tombol{display:inline-block;background:#f2f2f2;color:#111;border-radius:99px;padding:12px 24px;text-decoration:none;font-weight:700;margin-top:16px}
+ul{list-style:none;padding:0}
+li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #262626}
+li b{min-width:48px}
+li img{width:96px;height:96px;object-fit:cover;border-radius:14px;margin-left:auto;flex:none}
+.galeri{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.galeri figure{margin:0}
+.galeri img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+figcaption{font-size:13px;color:#aaa;padding:6px 2px}
+footer{text-align:center;padding:40px 20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<nav><b>R 🐾</b><a href="#tentang">Tentang</a><a href="#hari">Keseharian</a><a href="#kerja">Pekerjaan</a><a href="#jenis">Jenis Kucing</a><a href="#fakta">Fakta</a></nav>
+
+<header>
+<canvas id="titik" width="900" height="900" role="img" aria-label="Wajah kucing dari titik-titik"></canvas>
+<p class="kecil">Terbuka untuk elusan &amp; camilan</p>
+<h1>Halo, saya R.<br>Seekor kucing.</h1>
+<p>Ahli tidur, pengawas jendela, dan pencicip kardus.</p>
+<a class="tombol" href="#tentang">Kenalan yuk ↓</a>
+</header>
+
+<section id="tentang">
+<p class="kecil">Tentang</p><h2>Hidup santai, tapi penuh tanggung jawab.</h2>
+<p>Saya kucing rumahan. Tugas utama saya tidur, makan, dan memastikan setiap barang di meja benar-benar bisa jatuh. Kalau dipanggil, saya dengar kok. Cuma sedang mempertimbangkan.</p>
+<h2 style="margin-top:32px">Keahlian</h2>
+<span class="chip">😴 Tidur siang</span><span class="chip">📦 Masuk kardus</span><span class="chip">🐭 Berburu mainan</span><span class="chip">🧗 Memanjat</span><span class="chip">🧼 Mandi sendiri</span><span class="chip">🔊 Mendengkur</span><span class="chip">🥺 Minta makan</span><span class="chip">⌨️ Menduduki laptop</span>
+</section>
+
+<section id="hari">
+<p class="kecil">Keseharian</p><h2>Jadwal saya hari ini.</h2>
+<ul>
+<li><b>05.00</b><span>Membangunkan majikan karena mangkuk tampak kurang penuh.</span><img src="foto/alis.jpg" alt=""></li>
+<li><b>06.00</b><span>Sarapan, lalu mandi.</span><img src="foto/basah.jpg" alt=""></li>
+<li><b>08.00</b><span>Mengawasi burung dari jendela.</span><img src="foto/meja.jpg" alt=""></li>
+<li><b>10.00</b><span>Tidur siang pertama.</span><img src="foto/rebah.jpg" alt=""></li>
+<li><b>15.00</b><span>Jam jajan, lalu tidur lagi.</span><img src="foto/topi.jpg" alt=""></li>
+<li><b>18.00</b><span>Bermain dan berlari tanpa alasan.</span><img src="foto/petir.jpg" alt=""></li>
+<li><b>22.00</b><span>Menemani majikan, tepat di atas bantalnya.</span><img src="foto/mawar.jpg" alt=""></li>
+</ul>
+</section>
+
+<section id="kerja">
+<p class="kecil">Pekerjaan</p><h2>Pengalaman kerja.</h2>
+<div class="grid">
+<div class="kartu"><img src="foto/pilot.jpg" alt=""><h3>Pengawas Jendela</h3><p>Memantau setiap burung yang lewat, layaknya pilot.</p></div>
+<div class="kartu"><img src="foto/pusing.jpg" alt=""><h3>Penguji Kardus</h3><p>Berpikir keras memilih kardus terbaik.</p></div>
+<div class="kartu"><img src="foto/gokil.jpg" alt="" style="object-position:bottom"><h3>Manajer Penghangat</h3><p>Menduduki laptop dan cucian bersih dengan bangga.</p></div>
+<div class="kartu"><img src="foto/otak.jpg" alt=""><h3>Ahli Strategi</h3><p>Menyusun rencana menjatuhkan gelas.</p></div>
+</div>
+</section>
+
+<section id="jenis">
+<p class="kecil">Jenis kucing</p><h2>Kenalan dengan teman-teman saya.</h2>
+<div class="grid" id="daftar"></div>
+</section>
+
+<section id="gaya">
+<p class="kecil">Macam-macam kucing</p><h2>Berbagai gaya kucing.</h2>
+<div class="galeri"><figure><img loading="lazy" src="foto/jas.jpg" alt="Kucing Berwibawa"><figcaption>Kucing Berwibawa</figcaption></figure><figure><img loading="lazy" src="foto/putih.jpg" alt="Kucing Percaya Diri"><figcaption>Kucing Percaya Diri</figcaption></figure><figure><img loading="lazy" src="foto/ledak.jpg" alt="Kucing Santai Apa Pun Terjadi"><figcaption>Kucing Santai Apa Pun Terjadi</figcaption></figure><figure><img loading="lazy" src="foto/melet.jpg" alt="Kucing Ramah"><figcaption>Kucing Ramah</figcaption></figure></div>
+</section>
+
+<section id="fakta">
+<p class="kecil">Fakta kucing</p><h2>Tahukah kamu?</h2>
+<ul>
+<li><b>01</b>Kucing dewasa bisa tidur sekitar 12–16 jam sehari.</li>
+<li><b>02</b>Kumis membantu kucing merasakan ruang dan benda di dekatnya.</li>
+<li><b>03</b>Kucing punya kelopak mata ketiga yang melindungi matanya.</li>
+<li><b>04</b>Kucing tidak bisa merasakan rasa manis.</li>
+<li><b>05</b>Kedipan pelan biasanya tanda kucing merasa nyaman.</li>
+<li><b>06</b>Susu sapi bisa membuat banyak kucing sakit perut.</li>
+</ul>
+</section>
+
+<footer>Portofolio R, si kucing.<br>Foto jenis kucing dari Wikimedia Commons. Foto meme dari internet, milik pembuat aslinya. Foto utama: Anton Petrov (CC0).</footer>
+
+<script>
+const W='https://commons.wikimedia.org/wiki/';
+const jenis=[
+ ['Kucing Oren','Cat-1046544.jpg','Warna bulu, bukan ras. Terkenal dengan reputasi paling heboh.','Alexandra, CC0'],
+ ['Ragdoll','Ragdoll_Cat_Face.jpg','Bertubuh besar, lembut, dan cenderung santai saat digendong.','BigBlobfish, CC0'],
+ ['Bengal','Bengal_Cat_Babou_Front_Face_Almost_3_Years_Old.jpg','Bercorak mirip macan tutul, aktif dan suka bermain.','CC BY-SA 4.0'],
+ ['Savannah','Savannah_Cat_portrait.jpg','Turunan kucing serval, berkaki panjang dan lincah.','Jason Douglas, domain publik'],
+ ['Tuxedo','Tuxedo_cat,_front_view.png','Pola hitam putih seperti memakai jas. Ini juga bukan ras.','Ryan Schwark, CC0']];
+for(const [n,f,d,k] of jenis){
+ document.getElementById('daftar').insertAdjacentHTML('beforeend',
+ `<div class="kartu"><img loading="lazy" alt="Kucing ${n}" src="${W}Special:FilePath/${encodeURIComponent(f)}?width=640"><h3>${n}</h3><p>${d}</p><small><a href="${W}File:${encodeURIComponent(f)}">Foto: ${k}</a></small></div>`);
+}
+const img=new Image();
+img.onload=()=>{
+ const N=100,k=document.createElement('canvas');k.width=k.height=N;
+ const c=k.getContext('2d'),s=Math.min(img.width,img.height);
+ c.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);
+ const p=c.getImageData(0,0,N,N).data,g=document.getElementById('titik').getContext('2d');
+ g.fillStyle='#fff';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const i=(y*N+x)*4,v=(p[i]*.3+p[i+1]*.6+p[i+2]*.1)/255;
+  const tepi=Math.hypot(x-N/2,y-N/2)/(N/2);
+  if(tepi>1)continue;
+  g.globalAlpha=Math.min(1,(1-tepi)*3);
+  g.beginPath();g.arc(x*9+4.5,y*9+4.5,Math.pow(v,1.3)*5,0,7);g.fill();
+ }
+};
+img.src='kucing.jpg';
+</script>
+</body>
+</html>

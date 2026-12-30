@@ -1,46 +1,6 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "build": {
-    "env": {
-      "VITE_DOMAIN": "portofolio-saya-azure.vercel.app",
-      "VITE_API_BASE_URL": "/api",
-      "VITE_ENABLE_AI": "FALSE"
-    }
-  },
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-FY6naYUTKQAuSE6p6hl+C1c368YhWJpClvGhACF9Xrs=' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com https://static.cloudflareinsights.com https://github-contributions-api.jogruber.de; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://open.er-api.com https://github-contributions-api.jogruber.de https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
-        },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
-  ],
-  "rewrites": [
-    { "source": "/projects", "destination": "/projects/index.html" },
-    {
-
-      "source": "/projects/([^/]+)",
-      "destination": "/projects/$1/index.html"
-    },
-    { "source": "/career", "destination": "/career/index.html" },
-    { "source": "/certificates", "destination": "/certificates/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|\\.well-known/|.*\\.[^/]+$|\\.[^/]*(?:/|$)).*)",
-      "destination": "/index.html"
-    }
-  ]
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "situs"
 }
