@@ -84,7 +84,7 @@ export const ROUTES: RouteSeo[] = [
     path: '/',
     label: 'Home',
     crumb: 'Home',
-    title: `${BRAND_NAME} | AI & Software Engineer, Full Stack Developer`,
+    title: `${BRAND_NAME} | Pelajar`,
     description: `${BRAND_NAME} is an AI and software engineer from ${COUNTRY} with ${YEARS_OF_EXPERIENCE}+ years of experience shipping ${S.projects.length} full stack web apps, AI automation, and business systems.`,
     keywords: [`${BRAND_NAME}`, `${BRAND_NAME} portfolio`, `AI engineer ${COUNTRY}`, 'full stack developer portfolio', `hire software engineer ${COUNTRY}`],
     priority: '1.0',

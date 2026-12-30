@@ -589,7 +589,7 @@ export function KeyFacts() {
   const facts = [
     {
       k: { en: 'Who', id: 'Siapa', zh: '关于' },
-      v: { en: `${S.name}: AI & software engineer, founder of ${S.company.name}.`, id: `${S.name}: AI & software engineer, pendiri ${S.company.name}.`, zh: `${S.name}: AI 与软件工程师，${S.company.name} 创始人。` },
+      v: { en: `${S.name}: AI & software engineer, founder of ${S.company.name}.`, id: `${S.name}: AI & software engineer, pendiri ${S.company.name}.`, zh: `${S.name}: Pelajar，${S.company.name} 创始人。` },
     },
     {
       k: { en: 'Based in', id: 'Berbasis di', zh: '所在地' },
@@ -708,7 +708,7 @@ export function HomeSections() {
                 '. Saya seorang ',
                 '. 我是一名 ',
               )}
-              <b>{t('AI & software engineer', 'AI & software engineer', 'AI 与软件工程师')}</b>
+              <b>{t('AI & software engineer', 'AI & software engineer', 'Pelajar')}</b>
               {t(
                 ' with a background in computer engineering. I build web apps, AI automation, and business systems to run ',
                 ' berlatar computer engineering. Saya membangun aplikasi web, otomasi AI, dan sistem bisnis untuk menjalankan ',
@@ -723,9 +723,9 @@ export function HomeSections() {
             </p>
             <p className="about-aka rv">
               {t(
-                'On every platform the name is simply R; Taufiiqul Hakim is the name that appears on certificates and official documents.',
-                'Di semua platform namanya cukup R; Taufiiqul Hakim adalah nama yang tercantum pada sertifikat dan dokumen resmi.',
-                '在所有平台上名称都是 R, Taufiiqul Hakim 是出现在证书和官方文件上的名字.',
+                'On every platform the name is simply R; R is the name that appears on certificates and official documents.',
+                'Di semua platform namanya cukup R; R adalah nama yang tercantum pada sertifikat dan dokumen resmi.',
+                '在所有平台上名称都是 R, R 是出现在证书和官方文件上的名字.',
               )}
             </p>
             <Link className="btn2 rv" to="/career" style={{ display: 'inline-block', marginTop: '1.4rem' }}>
@@ -754,11 +754,11 @@ export function HomeSections() {
           </div>
           <div className="roles">
             <div className="role rv">
-              <h4>{t('AI & Software Engineer', 'AI & Software Engineer', 'AI 与软件工程师')}</h4>
+              <h4>{t('Pelajar', 'Pelajar', 'Pelajar')}</h4>
               <p>
                 {t(
-                  'Web apps, AI integrations, and business platforms. From idea to deploy, one person can take it end to end.',
-                  'Aplikasi web, integrasi AI, dan platform bisnis. Dari ide sampai deploy, satu orang bisa menuntaskannya.',
+                  'A student who is still learning and trying new things.',
+                  'Seorang pelajar yang masih belajar dan mencoba hal baru.',
                   'Web 应用, AI 集成和业务平台. 从想法到部署, 一个人可以全程完成.',
                 )}
               </p>

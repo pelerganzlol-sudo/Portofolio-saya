@@ -20,26 +20,25 @@ export const BRAND_NAME = 'R';
 export const OWNER_NAME = 'R';
 
 /** Legal name. Rendered ONLY in the About section and in structured data. */
-export const LEGAL_NAME = 'Taufiiqul Hakim';
+export const LEGAL_NAME = 'R';
 
 /** Owner's online alias / handle (without the leading @). */
 export const OWNER_ALIAS = 'R';
 
 /** Job title / role. */
-export const JOB_TITLE = 'AI & Software Engineer';
+export const JOB_TITLE = 'Pelajar';
 
 /** Short headline / tagline used in metadata. */
-export const HEADLINE =
-  'R is an AI and software engineer from Indonesia building full stack web applications, AI automation, and business systems.';
+export const HEADLINE = 'R adalah seorang pelajar dari Indonesia.';
 
 /** Years of professional experience. */
-export const YEARS_OF_EXPERIENCE = 5;
+export const YEARS_OF_EXPERIENCE = 0;
 
 /**
  * Number of satisfied clients, shown in the hero quick-facts row.
  * Rounded down on purpose: the hero renders it as `${CLIENTS_SATISFIED}+`.
  */
-export const CLIENTS_SATISFIED = 100;
+export const CLIENTS_SATISFIED = 0;
 
 /** Country of origin / operation. */
 export const COUNTRY = 'Indonesia';
@@ -49,20 +48,20 @@ export const COUNTRY_CODE = 'ID';
 export const LANGUAGES = ['English', 'Bahasa Indonesia', 'Mandarin Chinese'];
 
 /** Founder of the company below — used for credentials and "known as". */
-export const FOUNDER_OF = 'IARTY';
+export const FOUNDER_OF = '';
 
 /** Public contact email. */
-export const CONTACT_EMAIL = 'contact@fiqtor.com';
+export const CONTACT_EMAIL = '';
 /** Secondary / business email. */
-export const BUSINESS_EMAIL = 'business@fiqtor.com';
+export const BUSINESS_EMAIL = '';
 
 /** Public phone (E.164). */
-export const CONTACT_PHONE = '+6281617262908';
+export const CONTACT_PHONE = '';
 /** WhatsApp number without the "+" (for wa.me links). */
-export const WHATSAPP_NUMBER = '6281617262908';
+export const WHATSAPP_NUMBER = '';
 
 /** X / Twitter handle. */
-export const TWITTER_HANDLE = '@fiqtor';
+export const TWITTER_HANDLE = '';
 
 /**
  * Canonical Google Analytics 4 measurement ID.
@@ -73,26 +72,26 @@ export const TWITTER_HANDLE = '@fiqtor';
  * inert: the value is injected into `<head>` by `src/config/Seo.ts` and loaded
  * by `src/lib/analytics.ts`. Set `VITE_GA_ID=` to an empty string to disable.
  */
-export const GA_MEASUREMENT_ID = 'G-FTJ2LRGE5P';
+export const GA_MEASUREMENT_ID = '';
 
 /** Canonical site origin (no trailing slash). */
 export const SITE_ORIGIN = 'https://fiqtor.pages.dev';
 
 /** Social profile URLs. */
 export const SOCIAL_LINKS = {
-  instagram: 'https://www.instagram.com/fiqtorr/',
-  tiktok: 'https://www.tiktok.com/@fiqtor',
-  youtube: 'https://www.youtube.com/@fiqtor',
-  linkedin: 'https://www.linkedin.com/in/fiqtor',
-  github: 'https://github.com/fiqtor',
-  threads: 'https://www.threads.net/@fiqtorr',
+  instagram: '',
+  tiktok: '',
+  youtube: '',
+  linkedin: '',
+  github: '',
+  threads: '',
 } as const;
 
 /** GitHub username (public — tokens stay on the backend). */
-export const GITHUB_USERNAME = 'R';
+export const GITHUB_USERNAME = '';
 
 /** WakaTime username (public — the API key stays on the backend). */
-export const WAKATIME_USERNAME = 'R';
+export const WAKATIME_USERNAME = '';
 
 /** Timezone used by the footer clock. */
 export const TIMEZONE = 'Asia/Jakarta';

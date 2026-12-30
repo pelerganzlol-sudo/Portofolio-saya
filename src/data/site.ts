@@ -1198,13 +1198,7 @@ export const S: SiteConfig = {
    * No `mail` entry: "Contact me" is the featured row in `links`, and putting
    * it here too would show the same destination twice on one screen.
    */
-  socialLinks: [
-    { icon: 'whatsapp', label: { en: 'WhatsApp', id: 'WhatsApp', zh: 'WhatsApp' }, url: `https://wa.me/${WHATSAPP_NUMBER}`, external: true },
-    { icon: 'instagram', label: { en: 'Instagram', id: 'Instagram', zh: 'Instagram' }, url: SOCIAL_LINKS.instagram, external: true },
-    { icon: 'tiktok', label: { en: 'TikTok', id: 'TikTok', zh: 'TikTok' }, url: SOCIAL_LINKS.tiktok, external: true },
-    { icon: 'github', label: { en: 'GitHub', id: 'GitHub', zh: 'GitHub' }, url: SOCIAL_LINKS.github, external: true },
-    { icon: 'linkedin', label: { en: 'LinkedIn', id: 'LinkedIn', zh: 'LinkedIn' }, url: SOCIAL_LINKS.linkedin, external: true },
-  ],
+  socialLinks: [],
 
   hubs: [
     { label: { en: 'Official Website', id: 'Situs Resmi', zh: '官方网站' }, domain: 'iarty.biz.id', href: COMPANY.url, image: COMPANY.image },

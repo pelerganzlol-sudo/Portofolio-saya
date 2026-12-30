@@ -380,7 +380,7 @@ export function Hero({ started }: { started: boolean }) {
         </h2>
         <p className="lead" data-split="words">
           {t(
-            'Full stack web, AI automation, and business systems, built from a first sketch to production.',
+            'A student who is still learning and trying new things.',
             'Web full stack, otomasi AI, dan sistem bisnis yang dibangun dari sketsa awal hingga siap pakai.',
             '全栈 Web、AI 自动化和业务系统，从最初构想到上线落地。',
           )}
