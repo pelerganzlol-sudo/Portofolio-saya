@@ -1,11 +1,26 @@
 (() => {
   // Tampilan khusus layar lebar (laptop / HP dimiringkan)
+  // bagi tiap bagian jadi sisi kiri dan sisi kanan
+  document.querySelectorAll('section').forEach(bagian => {
+    const anak = [...bagian.children];
+    // "Tentang" dibelah di judul Keahlian, bagian lain setelah judulnya
+    const belah = bagian.id === 'tentang'
+      ? anak.findIndex((e, i) => i > 1 && e.tagName === 'H2')
+      : anak.findIndex(e => e.tagName === 'H2') + 1;
+    if (belah < 1) return;
+    const kiri = document.createElement('div'), kanan = document.createElement('div');
+    kiri.className = 'kiri';
+    kanan.className = 'kanan';
+    kiri.append(...anak.slice(0, belah));
+    kanan.append(...anak.slice(belah));
+    bagian.append(kiri, kanan);
+  });
+
   const gaya = document.createElement('style');
   gaya.textContent = `
   @media (min-width:700px) and (orientation:landscape){
-    nav{justify-content:center}
-    nav b{margin-right:24px}
-    header,section{max-width:1100px;padding-left:40px;padding-right:40px}
+    header,section{max-width:1500px;padding-left:5vw;padding-right:5vw}
+    nav{justify-content:flex-start;padding-left:5vw;padding-right:5vw}
     header{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:48px;text-align:left}
     header canvas{grid-column:1;grid-row:1/-1;place-self:center;width:min(100%,460px,75vh);height:auto}
     header .kecil{grid-row:2}
@@ -13,7 +28,10 @@
     header h1+p{grid-row:4;margin-bottom:20px}
     header .tombol{grid-row:5}
     header>:not(canvas){grid-column:2;justify-self:start}
-    section ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+    section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:6vw;align-items:start}
+    #tentang{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .kiri{position:sticky;top:90px}
+    #tentang .kanan h2{margin-top:0!important}
     .grid{grid-template-columns:repeat(2,1fr)}
     .galeri{grid-template-columns:repeat(4,1fr)}
   }`;
@@ -29,7 +47,7 @@
   if (!('IntersectionObserver' in window)) return;
 
   const daftar = [...document.querySelectorAll(
-    'header canvas, header p, header h1, header .tombol, section > p, section h2, section .chip, section li, .kartu, figure, footer'
+    'header canvas, header p, header h1, header .tombol, section > p, section > div > p, section h2, section .chip, section li, .kartu, figure, footer'
   )];
   daftar.forEach(el => el.style.opacity = '0');
 
