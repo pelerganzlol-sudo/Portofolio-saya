@@ -98,11 +98,11 @@ const REDIRECT_MAP: Record<string, string[]> = {
 };
 
 const SOCIAL_MAP: Record<string, string[]> = {
-  [SOCIAL_LINKS.tiktok]: ['tiktok'],
-  [SOCIAL_LINKS.instagram]: ['instagram', 'insta'],
-  [SOCIAL_LINKS.youtube]: ['youtube'],
-  [SOCIAL_LINKS.linkedin]: ['linkedin'],
-  [SOCIAL_LINKS.github]: ['github'],
+  [SOCIAL_LINKS.tiktok || 'tiktok']: ['tiktok'],
+  [SOCIAL_LINKS.instagram || 'instagram']: ['instagram', 'insta'],
+  [SOCIAL_LINKS.youtube || 'youtube']: ['youtube'],
+  [SOCIAL_LINKS.linkedin || 'linkedin']: ['linkedin'],
+  [SOCIAL_LINKS.github || 'github']: ['github'],
 };
 
 const isNavigationIntent = (text: string, tokens: string[]) => {
