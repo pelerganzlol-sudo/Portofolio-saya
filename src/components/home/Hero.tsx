@@ -340,7 +340,7 @@ export function Hero({ started }: { started: boolean }) {
           )}
         </p>
         <p className="hero-rot" style={{ opacity: 0 }}>
-          <span>{t('I build', 'Saya membangun', '我专注于构建')}</span>
+          <span>{t('I love', 'Saya suka', '我喜欢')}</span>
           <b>{rotating || headlineWords[0]}</b>
           <span className="caret" aria-hidden="true" />
         </p>
@@ -375,12 +375,12 @@ export function Hero({ started }: { started: boolean }) {
 
       <div className="side right">
         <h2 className="title outline" data-split="lines">
-          <span className="line">{t('From idea', 'Dari ide', '从想法')}</span>
+          <span className="line">{t('From nap', 'Dari tidur', '从午睡')}</span>
           <span className="line">{t('to real.', 'jadi nyata.', '到现实。')}</span>
         </h2>
         <p className="lead" data-split="words">
           {t(
-            'A student who is still learning and trying new things.',
+            'A cat who sleeps a lot and is curious about everything.',
             'Web full stack, otomasi AI, dan sistem bisnis yang dibangun dari sketsa awal hingga siap pakai.',
             '全栈 Web、AI 自动化和业务系统，从最初构想到上线落地。',
           )}

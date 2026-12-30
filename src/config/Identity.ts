@@ -26,10 +26,10 @@ export const LEGAL_NAME = 'R';
 export const OWNER_ALIAS = 'R';
 
 /** Job title / role. */
-export const JOB_TITLE = 'Pelajar';
+export const JOB_TITLE = 'Kucing';
 
 /** Short headline / tagline used in metadata. */
-export const HEADLINE = 'R adalah seorang pelajar dari Indonesia.';
+export const HEADLINE = 'R adalah seekor kucing rumahan dari Indonesia.';
 
 /** Years of professional experience. */
 export const YEARS_OF_EXPERIENCE = 0;
@@ -75,7 +75,7 @@ export const TWITTER_HANDLE = '';
 export const GA_MEASUREMENT_ID = '';
 
 /** Canonical site origin (no trailing slash). */
-export const SITE_ORIGIN = 'https://fiqtor.pages.dev';
+export const SITE_ORIGIN = 'https://portofolio-saya-azure.vercel.app';
 
 /** Social profile URLs. */
 export const SOCIAL_LINKS = {

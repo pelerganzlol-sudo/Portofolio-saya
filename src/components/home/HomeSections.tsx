@@ -589,7 +589,7 @@ export function KeyFacts() {
   const facts = [
     {
       k: { en: 'Who', id: 'Siapa', zh: '关于' },
-      v: { en: `${S.name}: AI & software engineer, founder of ${S.company.name}.`, id: `${S.name}: AI & software engineer, pendiri ${S.company.name}.`, zh: `${S.name}: Pelajar，${S.company.name} 创始人。` },
+      v: { en: `${S.name}: AI & software engineer, founder of ${S.company.name}.`, id: `${S.name}: AI & software engineer, pendiri ${S.company.name}.`, zh: `${S.name}: Kucing，${S.company.name} 创始人。` },
     },
     {
       k: { en: 'Based in', id: 'Berbasis di', zh: '所在地' },
@@ -697,38 +697,9 @@ export function HomeSections() {
             <p className="big rv">
               {t('I go by ', 'Nama panggilan saya ', '我是 ')}
               <b>{S.name}</b>
-              {t(
-                ', previously known as ',
-                ', sebelumnya dikenal sebagai ',
-                ', 原名 ',
-              )}
-              <b>{S.legalName}</b>
-              {t(
-                '. I\'m an ',
-                '. Saya seorang ',
-                '. 我是一名 ',
-              )}
-              <b>{t('AI & software engineer', 'AI & software engineer', 'Pelajar')}</b>
-              {t(
-                ' with a background in computer engineering. I build web apps, AI automation, and business systems to run ',
-                ' berlatar computer engineering. Saya membangun aplikasi web, otomasi AI, dan sistem bisnis untuk menjalankan ',
-                ', 计算机工程背景. 我构建 Web 应用, AI 自动化和业务系统并用以运营 ',
-              )}
-              <b>{S.company.name}</b>
-              {t(
-                ', so the solutions are proven in the field rather than in theory.',
-                ', jadi solusinya teruji di lapangan, bukan teori.',
-                ', 因此这些解决方案是实战验证过的, 而非纸上谈兵.',
-              )}
+              {t('. I am a cat.', '. Saya seekor kucing.', '。我是一只猫。')}
             </p>
-            <p className="about-aka rv">
-              {t(
-                'On every platform the name is simply R; R is the name that appears on certificates and official documents.',
-                'Di semua platform namanya cukup R; R adalah nama yang tercantum pada sertifikat dan dokumen resmi.',
-                '在所有平台上名称都是 R, R 是出现在证书和官方文件上的名字.',
-              )}
-            </p>
-            <Link className="btn2 rv" to="/career" style={{ display: 'inline-block', marginTop: '1.4rem' }}>
+                        <Link className="btn2 rv" to="/career" style={{ display: 'inline-block', marginTop: '1.4rem' }}>
               {t('See the career timeline', 'Lihat perjalanan karier', '查看职业时间线')} →
             </Link>
             <div className="nums">
@@ -754,15 +725,16 @@ export function HomeSections() {
           </div>
           <div className="roles">
             <div className="role rv">
-              <h4>{t('Pelajar', 'Pelajar', 'Pelajar')}</h4>
+              <h4>{t('Kucing', 'Kucing', 'Kucing')}</h4>
               <p>
                 {t(
-                  'A student who is still learning and trying new things.',
-                  'Seorang pelajar yang masih belajar dan mencoba hal baru.',
-                  'Web 应用, AI 集成和业务平台. 从想法到部署, 一个人可以全程完成.',
+                  'A cat who sleeps a lot and is curious about everything.',
+                  'Kucing yang banyak tidur dan penasaran pada segalanya.',
+                  '一只爱睡觉的猫。',
                 )}
               </p>
             </div>
+            {S.testimonials.length > 0 && (
             <div className="role rv">
               <h4>
                 {t('Founder, ', 'Pendiri, ', '创始人，')}
@@ -776,16 +748,18 @@ export function HomeSections() {
                 )}
               </p>
             </div>
+            )}
           </div>
         </div>
-        <KeyFacts />
+        {S.testimonials.length > 0 && <KeyFacts />}
         <Cloud />
       </Section>
 
-      <Testimonials />
+      {S.testimonials.length > 0 && <Testimonials />}
 
-      <Pricing />
+      {S.testimonials.length > 0 && <Pricing />}
 
+      {S.testimonials.length > 0 && (
       <Section
         id="how"
         kick={t('How it works', 'Cara kerjanya', '合作流程')}
@@ -802,11 +776,14 @@ export function HomeSections() {
           </p>
         </div>
       </Section>
+      )}
 
+      {S.testimonials.length > 0 && (
       <Section id="live" kick={t('Live', 'Live', '实时')} title={t('Real numbers, updated live.', 'Angka nyata, diperbarui langsung.', '实时更新的真实数据。')}>
         <ClientProof />
         <LiveStats />
       </Section>
+      )}
 
       <Section id="certs" kick={t('Certificates', 'Sertifikat', '证书')} title={t('Validated skills.', 'Skill yang tervalidasi.', '经过验证的技能。')}>
         <CertShowcase />
@@ -822,12 +799,12 @@ export function HomeSections() {
         </p>
       </Section>
 
-      <Heatmap />
+      {S.testimonials.length > 0 && <Heatmap />}
 
       <section className="cta-s" id="contact">
         <div className="big">
-          <InteractiveTitle text={t('Got a project?', 'Punya proyek?', '有项目吗?')} as="span" />
-          <InteractiveTitle text={t('Let\'s build it.', 'Kita bangun.', '一起实现.')} as="span" className="o" />
+          <InteractiveTitle text={t('Hello!', 'Halo!', '你好!')} as="span" />
+          <InteractiveTitle text={t('Nice to meet you.', 'Salam kenal.', '很高兴认识你.')} as="span" className="o" />
         </div>
         <div className="cta-row rv">
           {/* One primary action. Four buttons of equal weight forced the
